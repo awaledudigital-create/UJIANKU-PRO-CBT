@@ -1,0 +1,280 @@
+<link rel="manifest" href='data:application/manifest+json,{"name":"UjianKu Pro","short_name":"UjianKu","start_url":".","display":"standalone","background_color":"%23ffffff","theme_color":"%231E4FD8"}'>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#app,#app *{box-sizing:border-box}
+:where(#app *){margin:0}
+#app{position:fixed;inset:0;z-index:999999;background:#f3f6fc;font:14px Poppins,Inter,system-ui,sans-serif;color:#1e293b;overflow:auto;--b:#1E4FD8;--bd:#0f2a7a}
+#app button,#app input,#app select,#app textarea{font:inherit}
+.card{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #fff;border-radius:16px;box-shadow:0 4px 20px rgba(30,79,216,.08);padding:16px}
+.btn,.sb button.out{background:var(--b);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:500}
+.btn.gr{background:#10b981}.btn.rd{background:#ef4444}.btn.wh{background:#fff;color:var(--b)}
+button{cursor:pointer}.mut{color:#64748b;font-size:12px}
+.sb{position:fixed;left:0;top:0;bottom:0;width:230px;background:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto;z-index:5}
+.logo{font-weight:700;font-size:18px;color:var(--b);padding:4px 10px 14px}.logo small{display:block;font-size:11px;color:#64748b;font-weight:400}
+.it{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}.it:hover{background:#eef2ff}.it.on{background:var(--b);color:#fff}
+.tip{margin-top:auto;background:#eef2ff;border-radius:14px;padding:14px;font-size:12px;color:var(--bd)}
+.mn{margin-left:230px;padding:18px 22px;min-height:100%}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.top h1{font-size:22px;color:var(--bd)}.top .sp{flex:1}
+.top input{border:1px solid #dbe3f5;border-radius:10px;padding:9px 12px;min-width:200px;background:#fff}
+.av{display:flex;gap:8px;align-items:center}.av i{width:34px;height:34px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-style:normal}
+.ban{background:linear-gradient(120deg,#0f2a7a,#1E4FD8 60%,#3b82f6);color:#fff;border-radius:18px;padding:24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.ban h2{font-size:22px;margin:4px 0}.ban .fl{display:flex;gap:10px;flex-wrap:wrap}.ban .fc{background:#fff;color:#1e293b;border-radius:14px;padding:12px 16px;min-width:150px;box-shadow:0 8px 24px rgba(0,0,0,.2)}.fc b{font-size:20px;color:var(--b);display:block}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.g2{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-bottom:16px}
+.dg{display:grid;grid-template-columns:1fr 290px;gap:16px}
+.ac{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}.ac b{font-size:15px}.ac .btn{margin-top:auto}
+.ac.c1{background:#eaf0ff}.ac.c2{background:#e6f8ef}.ac.c2 .btn{background:#10b981}.ac.c3{background:#f1eaff}.ac.c3 .btn{background:#8b5cf6}.ac.c4{background:#fff1e3}.ac.c4 .btn{background:#f59e0b}
+.st{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px;border:1px solid #eef1f8}.st b{font-size:20px;display:block}.st i{font-style:normal;font-size:20px}.up{color:#10b981;font-size:11px}.dn_{color:#ef4444;font-size:11px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11px;background:#ede9fe;color:#7c3aed}.pill.lv{background:#dcfce7;color:#15803d}.pill.rd{background:#fee2e2;color:#b91c1c}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}.hd h3{font-size:15px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eef1f8;font-size:13px}th{color:#64748b;font-weight:500}.tw{overflow-x:auto}
+td button{border:0;background:none;font-size:15px}
+.bar{height:8px;border-radius:9px;background:#e2e8f0;overflow:hidden}.bar i{display:block;height:100%;background:var(--b)}
+.dnw{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.dn{width:120px;height:120px;border-radius:50%;-webkit-mask:radial-gradient(circle 36px,transparent 98%,#000 100%);mask:radial-gradient(circle 36px,transparent 98%,#000 100%)}
+.lg{list-style:none;padding:0;font-size:12px;display:grid;gap:4px}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.hb{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}.hb span:first-child{width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .bar{flex:1}
+.ft{background:var(--bd);color:#cbd5e1;border-radius:14px;padding:14px 18px;margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:12px;justify-content:space-between}
+.lgn{min-height:100%;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 20% 10%,#dbe6ff,#f3f6fc 55%)}
+.lgn .card{width:100%;max-width:400px;padding:26px}.tabs{display:flex;gap:6px;margin:14px 0}.tabs button{flex:1;border:1px solid #dbe3f5;background:#fff;border-radius:10px;padding:8px}.tabs .on{background:var(--b);color:#fff;border-color:var(--b)}
+.fi{display:grid;gap:10px}.fi input,.fi select,.fi textarea,.mdl input,.mdl select,.mdl textarea{width:100%;border:1px solid #dbe3f5;border-radius:10px;padding:10px;background:#fff}
+.pv{background:#fef3c7;color:#92400e;border-radius:10px;padding:6px 12px;font-size:12px;margin-bottom:8px;text-align:center}.qk{display:flex;gap:6px;margin-top:10px}.qk button{flex:1;border:1px dashed #f59e0b;background:#fffbeb;border-radius:8px;padding:6px;font-size:12px}
+.bg{position:fixed;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;z-index:50;padding:12px}.mdl{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto;display:grid;gap:8px}
+.mdl label{font-size:12px;color:#64748b}.ck{max-height:150px;overflow:auto;border:1px solid #dbe3f5;border-radius:10px;padding:8px}.ck label{display:block;color:#1e293b}.ck input{width:auto}
+.tt{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;z-index:99;font-size:13px;max-width:90vw}
+.exh{position:sticky;top:0;background:var(--bd);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;z-index:3}.tm{background:#fff;color:var(--b);padding:6px 14px;border-radius:10px;font-weight:700}
+.exb{display:grid;grid-template-columns:1fr 260px;gap:14px;padding:16px;max-width:1100px;margin:auto}.qt{font-size:16px;margin:10px 0;white-space:pre-wrap}.q img{max-width:100%;border-radius:10px;margin:6px 0}
+.op{display:flex;gap:10px;align-items:center;border:1px solid #dbe3f5;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#fff}.op.on{border-color:var(--b);background:#eaf0ff}.op input{display:none}
+.nv{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.nv button{border:1px solid #dbe3f5;background:#fff;border-radius:10px;padding:9px 14px}.nv .btn{border:0;background:var(--b)}.nv .btn.gr{background:#10b981}.nv .rg,.gd .rg{background:#fef3c7;border-color:#f59e0b}
+.gd{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.gd button{border:1px solid #dbe3f5;background:#fff;border-radius:8px;padding:8px 0}.gd .ok{background:#dcfce7;border-color:#10b981}.gd .cur{outline:2px solid var(--b)}
+@media(max-width:820px){.sb{top:auto;left:10px;right:10px;bottom:10px;width:auto;flex-direction:row;padding:6px;border-radius:20px;box-shadow:0 8px 30px rgba(15,42,122,.25);background:rgba(255,255,255,.85);backdrop-filter:blur(14px)}.logo,.tip{display:none}.it{flex-direction:column;gap:0;font-size:10px;padding:6px 10px}.mn{margin:0;padding:14px 12px 100px}.g4{grid-template-columns:1fr 1fr}.g2,.dg,.exb{grid-template-columns:1fr}.top input{min-width:0;flex:1}}
+@media print{.sb,.top,.noprint,.ft{display:none!important}.mn{margin:0}#app{position:static}}
+</style>
+<div id="app"></div>
+<script type="module">
+// KONFIGURASI APLIKASI
+const IS_PREVIEW = true; // Ubah menjadi false SAAT DEPLOY agar mode preview & data dummy hilang dan terhubung 100% ke Supabase
+const SUPABASE_URL = "URL_SUPABASE_ANDA";
+const SUPABASE_ANON_KEY = "ANON_KEY_ANDA";
+
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID(), COL=['#1E4FD8','#10b981','#8b5cf6','#f59e0b','#ef4444'];
+const fmt=d=>d?new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'-';
+const loc=d=>{if(!d)return'';const x=new Date(d);return new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const buka=p=>{const n=Date.now();return p.status==='Aktif'&&(!p.waktu_buka||new Date(p.waktu_buka)<=n)&&(!p.waktu_tutup||new Date(p.waktu_tutup)>=n)};
+const mmss=s=>{s=Math.max(0,s);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')};
+const empty=(t='Belum ada data.')=>`<div class="mut" style="padding:22px;text-align:center">📭 ${t}</div>`;
+const tbl=(h,r)=>r.length?`<div class=tw><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:empty();
+const toast=m=>{const t=document.createElement('div');t.className='tt';t.textContent=m;$('#app').append(t);setTimeout(()=>t.remove(),2800)};
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+const shuf=(a,seed)=>{let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353);const r=()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296};a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- PWA ----------
+try{navigator.serviceWorker?.register(URL.createObjectURL(new Blob(["self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('fetch',()=>{});"],{type:'text/javascript'}))).catch(()=>{})}catch(e){}
+
+// ---------- LAPISAN DATA ----------
+let sb=null, MEM=null, R={};
+if(!IS_PREVIEW){const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm');sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}
+if(IS_PREVIEW){
+  const k=uid(),s=uid(),g=uid(),b1=uid(),b2=uid(),p=uid(),t=uid(),now=Date.now();
+  MEM={konfigurasi:[{kunci:'kkm',nilai:'70'},{kunci:'tampil_nilai',nilai:'true'},{kunci:'nama_lembaga',nilai:'SMA Contoh Nusantara'},{kunci:'kontak',nilai:'(0411) 000000'},{kunci:'alamat',nilai:'Makassar, Sulawesi Selatan'}],
+   kelas:[{id:k,nama:'XII IPA 1'}],pengguna:[{id:g,nama:'Bu Sari',username:'guru',password:'guru123',aktif:true}],
+   siswa:[{id:s,nama:'Aryan Sharma',nis:'2024001',kelas_id:k,aktif:true}],
+   bank_soal:[{id:b1,mapel:'Matematika',pertanyaan:'Hasil dari 7 x 8 adalah ...',opsi_a:'54',opsi_b:'56',opsi_c:'58',opsi_d:'64',opsi_e:'49',bobot:1,pembuat_id:g},{id:b2,mapel:'Matematika',pertanyaan:'Akar kuadrat dari 144 adalah ...',opsi_a:'10',opsi_b:'11',opsi_c:'12',opsi_d:'14',opsi_e:'16',bobot:1,pembuat_id:g}],
+   kunci_soal:[{soal_id:b1,kunci:'B'},{soal_id:b2,kunci:'C'}],
+   paket_ujian:[{id:p,nama:'Ujian Matematika Dasar',mapel:'Matematika',jumlah_soal_acak:0,durasi_menit:30,waktu_buka:new Date(now-36e5).toISOString(),waktu_tutup:new Date(now+864e5*7).toISOString(),status:'Aktif',pembuat_id:g}],
+   paket_soal:[{paket_id:p,soal_id:b1},{paket_id:p,soal_id:b2}],
+   token_siswa:[{id:t,siswa_id:s,paket_id:p,pin:'ABC123',berlaku_sampai:new Date(now+864e5*7).toISOString(),status:'Aktif',gagal_count:0}],
+   sesi_ujian:[{id:uid(),token_id:uid(),siswa_id:s,paket_id:p,waktu_mulai:new Date(now-864e5).toISOString(),waktu_selesai:new Date(now-864e5+6e5).toISOString(),urutan_soal:[b1,b2],jawaban:{},skor:85,status:'Selesai'}],
+   pengumuman:[{id:uid(),judul:'Pemeliharaan Terjadwal',isi:'Sistem akan dipelihara Minggu pukul 01.00–03.00.',tanggal:new Date().toISOString()}],log_aktivitas:[]};
+  const sisa=(s)=>Math.max(0,Math.round(MEM.paket_ujian.find(p=>p.id===s.paket_id).durasi_menit*60-(Date.now()-new Date(s.waktu_mulai))/1000));
+  const SS=id=>MEM.sesi_ujian.find(x=>x.id===id);
+  R={login_siswa_token:({p_pin})=>{const t=MEM.token_siswa.find(x=>x.pin===p_pin.trim().toUpperCase());if(!t)return{error:'Token PIN tidak valid.'};if(t.status!=='Aktif')return{error:'Token sudah terpakai atau dinonaktifkan.'};if(t.berlaku_sampai&&new Date(t.berlaku_sampai)<new Date())return{error:'Token sudah kedaluwarsa.'};return{siswa:MEM.siswa.find(x=>x.id===t.siswa_id),token:t,paket:MEM.paket_ujian.find(x=>x.id===t.paket_id)}},
+   login_guru:({p_user,p_pass})=>{const x=MEM.pengguna.find(u=>u.username===p_user&&u.password===p_pass&&u.aktif);return x?{id:x.id,nama:x.nama,username:x.username}:{error:'Username atau password salah.'}},
+   mulai_sesi:({p_token})=>{const t=MEM.token_siswa.find(x=>x.id===p_token);if(!t||t.status!=='Aktif')return{error:'Token tidak aktif.'};let s=MEM.sesi_ujian.find(x=>x.token_id===t.id&&x.status==='Berjalan');if(!s){const p=MEM.paket_ujian.find(x=>x.id===t.paket_id);let ids=MEM.paket_soal.filter(x=>x.paket_id===p.id).map(x=>x.soal_id).sort(()=>Math.random()-.5);if(p.jumlah_soal_acak>0)ids=ids.slice(0,p.jumlah_soal_acak);s={id:uid(),token_id:t.id,siswa_id:t.siswa_id,paket_id:p.id,waktu_mulai:new Date().toISOString(),waktu_selesai:null,urutan_soal:ids,jawaban:{},skor:null,status:'Berjalan'};MEM.sesi_ujian.push(s)}return{sesi_id:s.id}},
+   ambil_soal_sesi:({p_sesi})=>{const s=SS(p_sesi);return{soal:s.urutan_soal.map(id=>{const b=MEM.bank_soal.find(x=>x.id===id);return{id,pertanyaan:b.pertanyaan,gambar_url:b.gambar_url,opsi:{A:b.opsi_a,B:b.opsi_b,C:b.opsi_c,D:b.opsi_d,E:b.opsi_e}}}),jawaban:s.jawaban,sisa:sisa(s)}},
+   simpan_jawaban:({p_sesi,p_jawaban})=>{const s=SS(p_sesi);s.jawaban=p_jawaban;return sisa(s)},
+   kirim_ujian:({p_sesi,p_jawaban})=>{const s=SS(p_sesi);if(p_jawaban)s.jawaban=p_jawaban;let g=0,t=0;s.urutan_soal.forEach(id=>{const b=MEM.bank_soal.find(x=>x.id===id);t+=b.bobot;if(MEM.kunci_soal.find(k=>k.soal_id===id)?.kunci===s.jawaban[id])g+=b.bobot});s.skor=t?Math.round(g/t*10000)/100:0;s.status='Selesai';s.waktu_selesai=new Date().toISOString();MEM.token_siswa.find(x=>x.id===s.token_id).status='Terpakai';return{skor:s.skor,lulus:s.skor>=+K.kkm,tampil:K.tampil_nilai!=='false'}},
+   simpan_kunci:({p_soal,p_kunci})=>{const k=MEM.kunci_soal.find(x=>x.soal_id===p_soal);k?k.kunci=p_kunci.toUpperCase():MEM.kunci_soal.push({soal_id:p_soal,kunci:p_kunci.toUpperCase()})},
+   hentikan_sesi:({p_sesi})=>{const s=SS(p_sesi);s.status='Dihentikan';s.waktu_selesai=new Date().toISOString();MEM.token_siswa.find(x=>x.id===s.token_id).status='Terpakai'},
+   simpan_pengguna:({p_id,p_nama,p_username,p_password,p_aktif})=>{if(p_id){const u=MEM.pengguna.find(x=>x.id===p_id);Object.assign(u,{nama:p_nama,username:p_username,aktif:p_aktif});if(p_password)u.password=p_password}else MEM.pengguna.push({id:uid(),nama:p_nama,username:p_username,password:p_password,aktif:p_aktif})}}
+}
+const D={
+ async list(t,f){if(IS_PREVIEW)return MEM[t].filter(r=>!f||Object.entries(f).every(([k,v])=>r[k]===v)).map(r=>({...r}));let q=sb.from(t).select('*');if(f)q=q.match(f);const{data,error}=await q;if(error)throw error;return data||[]},
+ async ins(t,o){if(IS_PREVIEW){const r=[].concat(o).map(x=>({id:uid(),...x}));MEM[t].push(...r);return r}const{data,error}=await sb.from(t).insert(o).select();if(error)throw error;return data},
+ async upd(t,id,o){if(IS_PREVIEW){Object.assign(MEM[t].find(r=>r.id===id),o);return}const{error}=await sb.from(t).update(o).eq('id',id);if(error)throw error},
+ async del(t,id){if(IS_PREVIEW){MEM[t]=MEM[t].filter(r=>r.id!==id);return}const{error}=await sb.from(t).delete().eq('id',id);if(error)throw error},
+ async delWhere(t,c,v){if(IS_PREVIEW){MEM[t]=MEM[t].filter(r=>r[c]!==v);return}const{error}=await sb.from(t).delete().eq(c,v);if(error)throw error},
+ async setK(k,v){if(IS_PREVIEW){const r=MEM.konfigurasi.find(x=>x.kunci===k);r?r.nilai=v:MEM.konfigurasi.push({kunci:k,nilai:v});return}const{error}=await sb.from('konfigurasi').upsert({kunci:k,nilai:v});if(error)throw error},
+ async rpc(n,a){if(IS_PREVIEW)return R[n](a);const{data,error}=await sb.rpc(n,a);if(error)throw error;return data},
+ async log(a){try{if(!IS_PREVIEW)await sb.from('log_aktivitas').insert({pengguna:U?.nama||'-',aksi:a});else MEM.log_aktivitas.push({id:uid(),waktu:new Date().toISOString(),pengguna:U?.nama,aksi:a})}catch(e){}}
+};
+
+// ---------- STATE ----------
+let U=null,K={kkm:'70',tampil_nilai:'true',nama_lembaga:'UjianKu Pro',kontak:'-',alamat:'-'},cur='dash',MT,TM,X=null,RF={},CR={},A={},P={};
+const loadK=async()=>{try{(await D.list('konfigurasi')).forEach(r=>K[r.kunci]=r.nilai)}catch(e){}};
+const MENU={
+ siswa:[['dash','Dashboard','🏠'],['mulai','Mulai Ujian','📝'],['live','Ujian Langsung','📡'],['prev','Tes Sebelumnya','🗂'],['hasil','Hasil','🏆'],['anal','Analitik','📊'],['profil','Profil','👤']],
+ guru:[['dash','Dashboard','🏠'],['soal','Bank Soal','📚'],['paket','Paket Ujian','🧾'],['token','Token','🔑'],['mon','Monitoring','📡'],['rekap','Rekap Nilai','📈'],['siswa','Siswa & Kelas','🎓']]};
+MENU.admin=[...MENU.guru,['user','Pengguna','👥'],['conf','Konfigurasi','⚙️'],['log','Log','📜']];
+
+// ---------- LOGIN ----------
+let tab='siswa';
+function loginView(){
+ $('#app').innerHTML=`<div class=lgn><div class=card>${IS_PREVIEW?'<div class=pv>⚠️ Mode Preview Aktif — data lokal, tidak tersimpan</div>':''}
+ <div class=logo style="padding:0">🎓 UjianKu Pro<small>${esc(K.nama_lembaga)}</small></div>
+ <div class=tabs>${[['siswa','Siswa'],['guru','Guru'],['admin','Admin']].map(([k,l])=>`<button data-a=tab data-p=${k} class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
+ <form id=lf class=fi>${tab==='siswa'?'<input name=pin placeholder="Masukkan Token PIN" autocomplete=off style="text-transform:uppercase;text-align:center;font-size:18px;letter-spacing:3px" required>':tab==='guru'?'<input name=u placeholder="Username" required><input name=p type=password placeholder="Password" required>':'<input name=u type=email placeholder="Email admin" required><input name=p type=password placeholder="Password" required>'}
+ <button class=btn>Masuk</button></form>
+ ${IS_PREVIEW?`<div class=qk><button data-a=quick data-p=admin>Admin</button><button data-a=quick data-p=guru>Guru</button><button data-a=quick data-p=siswa>Siswa</button></div>`:''}</div></div>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{
+  if(tab==='siswa')await enterSiswa(await D.rpc('login_siswa_token',{p_pin:f.get('pin')}));
+  else if(tab==='guru'){const r=await D.rpc('login_guru',{p_user:f.get('u'),p_pass:f.get('p')});if(r.error)return toast(r.error);U={role:'guru',...r,user:f.get('u'),pass:f.get('p')};await start()}
+  else{if(IS_PREVIEW)return toast('Gunakan Quick Login untuk preview.');const{data,error}=await sb.auth.signInWithPassword({email:f.get('u'),password:f.get('p')});if(error)return toast(error.message);U={role:'admin',nama:data.user.email,id:null};await start()}
+ }catch(err){toast(err.message)}};
+}
+async function enterSiswa(r){if(r.error)return toast(r.error);U={role:'siswa',nama:r.siswa.nama,id:r.siswa.id,siswa:r.siswa};await start()}
+A.tab=k=>{tab=k;loginView()};
+A.quick=async k=>{if(k==='admin'){U={role:'admin',nama:'Admin Demo',id:null};await start()}else if(k==='guru'){U={role:'guru',...R.login_guru({p_user:'guru',p_pass:'guru123'}),user:'guru',pass:'guru123'};await start()}else await enterSiswa(R.login_siswa_token({p_pin:'ABC123'}))};
+async function start(){await loadK();DB(U.role==='siswa'?'Masuk (siswa)':'Masuk');shell();go('dash')}
+const DB=a=>D.log(a);
+A.out=async()=>{if(!IS_PREVIEW&&U.role==='admin')await sb.auth.signOut();U=null;clearInterval(MT);loginView()};
+
+// ---------- KERANGKA ----------
+function shell(){
+ const m=MENU[U.role];
+ $('#app').innerHTML=`<nav class=sb><div class=logo>🎓 ${esc(K.nama_lembaga)}<small>UjianKu Pro</small></div>${m.map(([k,l,i])=>`<div class=it data-a=go data-p=${k}><span>${i}</span><span>${l}</span></div>`).join('')}<div class=it data-a=out><span>🚪</span><span>Keluar</span></div><div class=tip>Prepare. Practice. Perform.<br>Excellence is every student's goal.</div></nav>
+ <main class=mn><div class=top><div><h1>Portal Ujian Online</h1><span class=mut>Ujian cerdas, masa depan lebih baik</span></div><span class=sp></span><input id=srch placeholder="Cari di halaman ini…"><div class=av><span>🔔</span><span>✉️</span><i>${esc(U.nama[0]||'?').toUpperCase()}</i><div><b>Hi, ${esc(U.nama.split(' ')[0])}</b><div class=mut>${U.role==='siswa'?'Siswa':U.role==='guru'?'Guru':'Admin'}</div></div></div></div><div id=mn></div>
+ <footer class=ft><b>${esc(K.nama_lembaga)}</b><span>📞 ${esc(K.kontak)}</span><span>📍 ${esc(K.alamat)}</span><span>© ${new Date().getFullYear()} ${esc(K.nama_lembaga)}</span></footer></main>`;
+ $('#srch').oninput=e=>{const q=e.target.value.toLowerCase();$$('#mn tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})};
+}
+async function go(p){cur=p;clearInterval(MT);$$('.it').forEach(e=>e.classList.toggle('on',e.dataset.p===p));const m=$('#mn');m.innerHTML='<div class=mut>Memuat…</div>';try{m.innerHTML=await P[p]()}catch(e){m.innerHTML=`<div class=card>Gagal memuat: ${esc(e.message)}</div>`}}
+A.go=go;
+
+// ---------- KOMPONEN GRAFIK ----------
+function line(pts){if(!pts.length)return empty('Belum ada riwayat nilai.');const W=520,H=190,p=28,x=i=>p+(pts.length==1?(W-2*p)/2:i*(W-2*p)/(pts.length-1)),y=v=>H-p-v/100*(H-2*p),d=pts.map((q,i)=>(i?'L':'M')+x(i)+','+y(q.y)).join(' ');
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%"><defs><linearGradient id=lg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#1E4FD8" stop-opacity=.3 /><stop offset=1 stop-color="#1E4FD8" stop-opacity=0 /></linearGradient></defs>${[0,25,50,75,100].map(v=>`<line x1=${p} x2=${W-p} y1=${y(v)} y2=${y(v)} stroke="#e2e8f0" /><text x=2 y=${y(v)+3} font-size=9 fill="#94a3b8">${v}</text>`).join('')}<path d="${d} L${x(pts.length-1)},${H-p} L${x(0)},${H-p}Z" fill="url(#lg)"/><path d="${d}" fill=none stroke="#1E4FD8" stroke-width=2.5 />${pts.map((q,i)=>`<circle cx=${x(i)} cy=${y(q.y)} r=4 fill="#fff" stroke="#1E4FD8" stroke-width=2><title>${esc(q.x)}: ${q.y}</title></circle>`).join('')}</svg>`}
+function donut(it){if(!it.length)return empty('Belum ada data.');const t=it.reduce((a,b)=>a+b.v,0)||1;let c=0;const seg=it.map((x,i)=>{const s=c/t*100;c+=x.v;return`${COL[i%5]} ${s}% ${c/t*100}%`});
+ return`<div class=dnw><div class=dn style="background:conic-gradient(${seg})"></div><ul class=lg>${it.map((x,i)=>`<li><i style="background:${COL[i%5]}"></i>${esc(x.l)} <b>${x.t??x.v}</b></li>`).join('')}</ul></div>`}
+const bars=it=>it.length?it.map(x=>`<div class=hb><span title="${esc(x.l)}">${esc(x.l)}</span><div class=bar><i style="width:${Math.min(100,x.v)}%"></i></div><b>${x.v}</b></div>`).join(''):empty();
+const ch=(v)=>v==null?'<span class=mut>–</span>':v>=0?`<span class=up>↑ ${v}% vs bulan lalu</span>`:`<span class=dn_>↓ ${-v}% vs bulan lalu</span>`;
+
+// ---------- DATA SISWA ----------
+async function sdata(){const[s,t,pk,kl]=await Promise.all([D.list('sesi_ujian',{siswa_id:U.id}),D.list('token_siswa',{siswa_id:U.id}),D.list('paket_ujian'),D.list('kelas')]);const P2=Object.fromEntries(pk.map(p=>[p.id,p]));
+ return{P2,done:s.filter(x=>x.status!=='Berjalan').sort((a,b)=>new Date(a.waktu_selesai)-new Date(b.waktu_selesai)),tk:t.filter(x=>x.status==='Aktif'&&P2[x.paket_id]),kelas:kl.find(k=>k.id===U.siswa.kelas_id)?.nama||'-'}}
+const showN=()=>K.tampil_nilai!=='false';
+const nilai=v=>showN()?(v==null?'-':v):'🔒';
+const mapelAvg=(done,P2)=>{const m={};done.forEach(x=>(m[P2[x.paket_id]?.mapel||'Lainnya']??=[]).push(+x.skor||0));return Object.entries(m).map(([l,a])=>({l,v:avg(a),t:avg(a)+'%'}))};
+const pdone=(done,f)=>{const m=new Date().getMonth(),a=f(done.filter(x=>new Date(x.waktu_selesai).getMonth()===m)),b=f(done.filter(x=>new Date(x.waktu_selesai).getMonth()===(m+11)%12));return b?Math.round((a-b)/b*100):null};
+
+P.dash=async()=>{if(U.role!=='siswa')return staffDash();
+ const{P2,done,tk,kelas}=await sdata(),sk=done.map(x=>+x.skor||0),ok=done.filter(x=>x.skor>=+K.kkm).length,nx=tk[0],np=nx&&P2[nx.paket_id],ann=await D.list('pengumuman');
+ return`<div class=ban><div><div>Selamat Datang Kembali,</div><h2>${esc(U.nama)}! 👋</h2><div style="opacity:.85;margin-bottom:12px">Siap menguji pengetahuanmu? Mulai ujian dan pantau perkembanganmu.</div><button class="btn wh" data-a=${nx?'start':'go'} data-p="${nx?nx.id:'mulai'}">➤ Mulai Ujian Baru</button></div>
+ <div class=fl><div class=fc><span class=mut>⏱ Sisa Waktu</span><b>${np?(np.waktu_tutup?mmss((new Date(np.waktu_tutup)-Date.now())/1000):np.durasi_menit+' menit'):'--'}</b><span class=mut>${esc(np?.nama||'Tidak ada ujian aktif')}</span></div><div class=fc><span class=mut>Skor Anda</span><b>${done.length?nilai(sk.at(-1)):'-'}</b></div></div></div>
+ <div class=dg><div><div class=g4>${[['c1','📝','Mulai Ujian','Kerjakan ujian baru','Mulai','mulai'],['c2','📡','Ujian Langsung','Ikuti ujian yang sedang berlangsung','Gabung','live'],['c3','🏆','Hasil','Lihat hasil ujianmu','Lihat Hasil','hasil'],['c4','📊','Analitik','Lacak performamu','Lihat Analitik','anal']].map(([c,i,t,d,b,g])=>`<div class="ac ${c}"><span style="font-size:26px">${i}</span><b>${t}</b><span class=mut>${d}</span><button class=btn data-a=go data-p=${g}>${b}</button></div>`).join('')}</div>
+ <div class=card style="margin-bottom:16px"><div class=hd><h3>Ikhtisar Performa</h3><span class=mut>Bulan Ini</span></div><div class=g4 style="margin:0">${[['📋','Ujian Dikerjakan',done.length,pdone(done,a=>a.length)],['🏅','Rata-rata Nilai',showN()?avg(sk):'🔒',pdone(done,a=>avg(a.map(x=>+x.skor||0)))],['🎯','Ujian Lulus',`${ok}/${done.length}`,pdone(done,a=>a.filter(x=>x.skor>=+K.kkm).length)],['⭐','Total Nilai',showN()?Math.round(sk.reduce((a,b)=>a+b,0)):'🔒',pdone(done,a=>a.reduce((x,y)=>x+(+y.skor||0),0))]].map(([i,l,v,c])=>`<div class=st><i>${i}</i><div><b>${v}</b><span class=mut>${l}</span><br>${ch(c)}</div></div>`).join('')}</div></div>
+ <div class=g2><div class=card><h3 class=hd>Tren Skor</h3>${showN()?line(done.map(x=>({x:P2[x.paket_id]?.nama||'',y:+x.skor||0}))):empty('Nilai disembunyikan oleh admin.')}</div><div class=card><h3 class=hd>Performa per Mata Pelajaran</h3>${showN()?donut(mapelAvg(done,P2)):empty('Nilai disembunyikan.')}</div></div></div>
+ <div style="display:grid;gap:16px;align-content:start"><div class=card><div class=hd><h3>Profil Siswa</h3></div><b>${esc(U.nama)}</b><div class=mut>NIS ${esc(U.siswa.nis||'-')} · ${esc(kelas)}</div><div class=mut style="margin:10px 0 4px">Kelengkapan profil 100%</div><div class=bar><i style="width:100%"></i></div></div>
+ <div class=card><div class=hd><h3>Ujian Mendatang</h3><a href="#" data-a=go data-p=mulai>Lihat Semua</a></div>${tk.length?tk.map(t=>{const p=P2[t.paket_id];return`<div style="display:flex;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #eef1f8"><div><b>${esc(p.nama)}</b><div class=mut>${fmt(p.waktu_buka)}</div></div><span class="pill ${buka(p)?'lv':''}">${buka(p)?'Live':'Mendatang'}</span></div>`}).join(''):empty('Tidak ada ujian.')}</div>
+ <div class=card><div class=hd><h3>Pengumuman</h3></div>${ann.length?ann.slice(0,3).map(a=>`<div style="padding:6px 0"><b>📢 ${esc(a.judul)}</b><div class=mut>${esc(a.isi)}</div></div>`).join(''):empty('Belum ada pengumuman.')}</div></div></div>`};
+
+const examCards=(tk,P2,live)=>{const l=tk.filter(t=>!live||buka(P2[t.paket_id]));return l.length?l.map(t=>{const p=P2[t.paket_id];return`<div class="card" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>${esc(p.nama)}</b> ${buka(p)?'<span class="pill lv">LIVE</span>':'<span class=pill>Mendatang</span>'}<div class=mut>${esc(p.mapel||'')} · ${p.durasi_menit} menit · ${fmt(p.waktu_buka)} s/d ${fmt(p.waktu_tutup)}</div></div><button class=btn ${buka(p)?'':'disabled style="opacity:.5"'} data-a=start data-p=${t.id}>Mulai</button></div>`}).join(''):`<div class=card>${empty('Tidak ada ujian tersedia untuk token Anda.')}</div>`};
+P.mulai=async()=>{const{P2,tk}=await sdata();return`<h3 class=hd>Mulai Ujian</h3>`+examCards(tk,P2)};
+P.live=async()=>{const{P2,tk}=await sdata();return`<h3 class=hd>Ujian Langsung</h3>`+examCards(tk,P2,1)};
+const hist=async(withSkor)=>{const{P2,done}=await sdata();return`<div class=card><h3 class=hd>${withSkor?'Hasil':'Tes Sebelumnya'}</h3>${!withSkor||showN()?tbl(['Ujian','Mapel','Selesai','Status'].concat(withSkor?['Nilai','Lulus']:[]),[...done].reverse().map(x=>[esc(P2[x.paket_id]?.nama),esc(P2[x.paket_id]?.mapel||'-'),fmt(x.waktu_selesai),x.status].concat(withSkor?[x.skor,x.skor>=+K.kkm?'<span class="pill lv">Lulus</span>':'<span class="pill rd">Belum lulus</span>']:[]))):empty('Hasil tidak ditampilkan oleh admin.')}</div>`};
+P.prev=()=>hist(0);P.hasil=()=>hist(1);
+P.anal=async()=>{const{P2,done}=await sdata();return showN()?`<div class=g2><div class=card><h3 class=hd>Tren Skor</h3>${line(done.map(x=>({x:P2[x.paket_id]?.nama||'',y:+x.skor||0})))}</div><div class=card><h3 class=hd>Per Mata Pelajaran</h3>${bars(mapelAvg(done,P2))}</div></div>`:`<div class=card>${empty('Analitik tidak ditampilkan oleh admin.')}</div>`};
+P.profil=async()=>{const{kelas}=await sdata();return`<div class=card><h3 class=hd>Profil</h3>${tbl(['Data','Isi'],[['Nama',esc(U.nama)],['NIS',esc(U.siswa.nis||'-')],['Kelas',esc(kelas)]])}</div>`};
+
+// ---------- UJIAN ----------
+A.start=async tid=>{try{const r=await D.rpc('mulai_sesi',{p_token:tid});if(r.error)return toast(r.error);const d=await D.rpc('ambil_soal_sesi',{p_sesi:r.sesi_id});if(d.error)return toast(d.error);
+ const{P2,tk}=await sdata(),t=tk.find(x=>x.id===tid);X={id:r.sesi_id,nama:P2[t.paket_id].nama,soal:d.soal,ans:{...d.jawaban},sisa:d.sisa,i:0,dirty:0};X.r=new Set(X.ans._r||[]);delete X.ans._r;clearInterval(TM);TM=setInterval(tick,1000);ex()}catch(e){toast(e.message)}};
+function ex(){const q=X.soal[X.i],ord=shuf(Object.keys(q.opsi).filter(k=>q.opsi[k]),X.id+q.id),n=X.soal.length;
+ $('#app').innerHTML=`<div class=exh><b>${esc(X.nama)}</b><span id=tm class=tm></span></div><div class=exb><div class="card q"><div class=mut>Soal ${X.i+1} dari ${n}</div><p class=qt>${esc(q.pertanyaan)}</p>${q.gambar_url?`<img src="${esc(q.gambar_url)}" alt="">`:''}${ord.map((k,j)=>`<label class="op ${X.ans[q.id]===k?'on':''}"><input type=radio name=o ${X.ans[q.id]===k?'checked':''} data-a=ans data-p=${k}><b>${'ABCDE'[j]}.</b> ${esc(q.opsi[k])}</label>`).join('')}
+ <div class=nv><button data-a=prv ${X.i?'':'disabled'}>← Sebelumnya</button><button data-a=rg class="${X.r.has(q.id)?'rg':''}">🚩 Ragu-ragu</button>${X.i<n-1?'<button class=btn data-a=nxt>Berikutnya →</button>':'<button class="btn gr" data-a=fin>Kirim Jawaban</button>'}</div></div>
+ <div class=card><b>Nomor Soal</b><div class=gd>${X.soal.map((s,j)=>`<button data-a=nom data-p=${j} class="${j===X.i?'cur':''} ${X.r.has(s.id)?'rg':X.ans[s.id]?'ok':''}">${j+1}</button>`).join('')}</div><div class=mut style="margin-bottom:10px">🟩 terjawab · 🟨 ragu-ragu · ⬜ kosong</div><button class="btn gr" style="width:100%" data-a=fin>Kirim Jawaban</button></div></div>`;ttxt()}
+const ttxt=()=>{const e=$('#tm');if(e)e.textContent='⏱ '+mmss(X.sisa)};
+A.ans=k=>{X.ans[X.soal[X.i].id]=k;X.dirty=1;ex()};
+A.rg=()=>{const id=X.soal[X.i].id;X.r.has(id)?X.r.delete(id):X.r.add(id);X.dirty=1;ex()};
+A.nxt=()=>{X.i++;ex()};A.prv=()=>{X.i--;ex()};A.nom=i=>{X.i=+i;ex()};
+const pay=()=>({...X.ans,_r:[...X.r]});
+async function save(){try{const s=await D.rpc('simpan_jawaban',{p_sesi:X.id,p_jawaban:pay()});X.dirty=0;if(typeof s==='number')X.sisa=s}catch(e){}}
+function tick(){if(!X)return;X.sisa--;ttxt();if(X.sisa<=0)return submit();if(X.sisa%30===0&&X.dirty)save()}
+A.fin=()=>{const kos=X.soal.filter(s=>!X.ans[s.id]).length;if(confirm(`${kos?kos+' soal belum dijawab. ':''}Kirim jawaban sekarang? Tindakan ini tidak dapat dibatalkan.`))submit()};
+async function submit(){clearInterval(TM);try{const r=await D.rpc('kirim_ujian',{p_sesi:X.id,p_jawaban:pay()});if(r.error)toast(r.error);X=null;DB('Selesai ujian');
+ $('#app').innerHTML=`<div class=lgn><div class=card style="text-align:center"><div style="font-size:42px">${r.tampil===false||r.error?'✅':r.lulus?'🎉':'📘'}</div><h2>${r.error?'Ujian sudah dikirim':'Jawaban terkirim'}</h2>${r.tampil&&!r.error?`<h1 style="font-size:46px;color:var(--b)">${r.skor}</h1><span class="pill ${r.lulus?'lv':'rd'}">${r.lulus?'Lulus':'Belum lulus'} (KKM ${K.kkm})</span>`:'<p class=mut>Nilai tidak ditampilkan. Hubungi guru Anda.</p>'}<br><br><button class=btn data-a=back>Kembali ke Dashboard</button></div></div>`}catch(e){toast('Gagal mengirim, mencoba lagi…');TM=setTimeout(submit,3000)}}
+A.back=()=>{shell();go('dash')};
+
+// ---------- CRUD GENERIK ----------
+async function crud(t,title,o={}){const c=CR[t],x=c.pre?await c.pre():{},rows=await D.list(t),F=c.F.filter(f=>!f.h);
+ return`<div class=card style="margin-bottom:14px"><div class=hd><h3>${title}</h3><span>${c.imp&&!o.ro?'<button class="btn wh" data-a=imp>⬆ Impor CSV</button> ':''}${o.ro?'':`<button class=btn data-a=frm data-p="${t}">+ Tambah</button>`}</span></div>${tbl(F.map(f=>f.l).concat(o.ro?[]:['Aksi']),rows.map(r=>F.map(f=>esc(f.show?f.show(r,x):f.t==='dt'?fmt(r[f.k]):String(r[f.k]??'-').slice(0,60))).concat(o.ro?[]:[`<button data-a=frm data-p="${t}|${r.id}">✏️</button><button data-a=rm data-p="${t}|${r.id}">🗑</button>`])))}</div>`}
+A.frm=async(t,id)=>{const c=CR[t],row=id?(await D.list(t)).find(r=>r.id===id):{},x=c.pre?await c.pre(row):{};
+ const h=c.F.map(f=>{const v=row[f.k]??(f.d??'');let i;const r=f.r?'required':'';
+  if(f.t==='area')i=`<textarea name=${f.k} rows=3 ${r}>${esc(v)}</textarea>`;
+  else if(f.t==='sel')i=`<select name=${f.k} ${r}><option value="">-</option>${(typeof f.o==='function'?f.o(x):f.o).map(([a,b])=>`<option value="${esc(a)}" ${String(v)===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
+  else if(f.t==='chk')i=`<input type=checkbox name=${f.k} ${(row[f.k]??true)?'checked':''} style="width:auto">`;
+  else if(f.t==='multi')i=`<div class=ck>${x.sl.map(s=>`<label><input type=checkbox name=${f.k} value="${s.id}" ${x.sel?.includes(s.id)?'checked':''}> ${esc(s.mapel||'')} — ${esc(s.pertanyaan.slice(0,50))}</label>`).join('')||'Belum ada soal.'}</div>`;
+  else i=`<input name=${f.k} type="${f.t==='num'?'number':f.t==='dt'?'datetime-local':f.t==='pw'?'password':'text'}" value="${esc(f.t==='dt'?loc(v):f.t==='pw'?'':v)}" ${r}>`;
+  return`<label>${f.l}</label>${i}`}).join('');
+ const bg=document.createElement('div');bg.className='bg';bg.innerHTML=`<form class=mdl id=fm><h3>${id?'Ubah':'Tambah'} data</h3>${h}<div style="display:flex;gap:8px;justify-content:flex-end"><button type=button class=btn style="background:#94a3b8" data-a=cls>Batal</button><button class=btn>Simpan</button></div></form>`;$('#app').append(bg);
+ $('#fm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),o={};c.F.forEach(f=>{if(f.t==='multi')o[f.k]=fd.getAll(f.k);else if(f.t==='chk')o[f.k]=fd.has(f.k);else{let v=fd.get(f.k);if(f.t==='num')v=v===''?null:+v;else if(f.t==='dt')v=v?new Date(v).toISOString():null;else if(v==='')v=null;o[f.k]=v}});
+  try{c.save?await c.save(o,row):(id?await D.upd(t,id,o):await D.ins(t,o));bg.remove();toast('Tersimpan');DB(`Simpan ${t}`);go(cur)}catch(err){toast(err.message)}}};
+A.cls=()=>$('.bg')?.remove();
+A.rm=async(t,id)=>{if(!confirm('Hapus data ini?'))return;try{await D.del(t,id);toast('Dihapus');DB(`Hapus ${t}`);go(cur)}catch(e){toast(e.message)}};
+const own=r=>U.role==='admin'||r.pembuat_id===U.id;
+
+CR.kelas={F:[{k:'nama',l:'Nama kelas',t:'txt',r:1}]};
+CR.siswa={pre:async()=>({kl:await D.list('kelas')}),F:[{k:'nama',l:'Nama',t:'txt',r:1},{k:'nis',l:'NIS',t:'txt'},{k:'kelas_id',l:'Kelas',t:'sel',o:x=>x.kl.map(k=>[k.id,k.nama]),show:(r,x)=>x.kl.find(k=>k.id===r.kelas_id)?.nama||'-'},{k:'aktif',l:'Aktif',t:'chk',show:r=>r.aktif?'Ya':'Tidak'}]};
+CR.soal=CR.bank_soal={imp:1,F:[{k:'mapel',l:'Mata pelajaran',t:'txt',r:1},{k:'pertanyaan',l:'Pertanyaan',t:'area',r:1},{k:'gambar_url',l:'URL gambar (opsional)',t:'txt',h:0,show:r=>r.gambar_url?'🖼':'-'},...'abcde'.split('').map(h=>({k:'opsi_'+h,l:'Pilihan '+h.toUpperCase(),t:'txt',h:1})),{k:'kunci',l:'Kunci jawaban (kosongkan = tidak diubah)',t:'sel',o:'ABCDE'.split('').map(x=>[x,x]),h:1,v:1},{k:'bobot',l:'Bobot',t:'num',d:1}],
+ async save(o,row){const kunci=o.kunci;delete o.kunci;o.pembuat_id=row.pembuat_id||U.id;let id=row.id;if(id)await D.upd('bank_soal',id,o);else id=(await D.ins('bank_soal',o))[0].id;if(kunci)await D.rpc('simpan_kunci',{p_soal:id,p_kunci:kunci,p_user:U.user||'',p_pass:U.pass||''})}};
+CR.paket_ujian={F:[{k:'nama',l:'Nama ujian',t:'txt',r:1},{k:'mapel',l:'Mata pelajaran',t:'txt'},{k:'jumlah_soal_acak',l:'Jumlah soal acak (0 = semua)',t:'num',d:0},{k:'durasi_menit',l:'Durasi (menit)',t:'num',d:60,r:1},{k:'waktu_buka',l:'Waktu buka',t:'dt'},{k:'waktu_tutup',l:'Waktu tutup',t:'dt'},{k:'status',l:'Status',t:'sel',o:[['Aktif','Aktif'],['Nonaktif','Nonaktif']],d:'Aktif'},{k:'soal_ids',l:'Pilih soal',t:'multi',h:1}],
+ async pre(row){const sl=(await D.list('bank_soal')).filter(own);return{sl,sel:row?.id?(await D.list('paket_soal',{paket_id:row.id})).map(x=>x.soal_id):[]}},
+ async save(o,row){const ids=o.soal_ids;delete o.soal_ids;o.pembuat_id=row.pembuat_id||U.id;let id=row.id;if(id)await D.upd('paket_ujian',id,o);else id=(await D.ins('paket_ujian',o))[0].id;await D.delWhere('paket_soal','paket_id',id);if(ids.length)await D.ins('paket_soal',ids.map(s=>({paket_id:id,soal_id:s})))}};
+CR.pengumuman={F:[{k:'judul',l:'Judul',t:'txt',r:1},{k:'isi',l:'Isi',t:'area'}]};
+CR.pengguna={F:[{k:'nama',l:'Nama',t:'txt',r:1},{k:'username',l:'Username',t:'txt',r:1},{k:'password',l:'Password (kosongkan = tidak diubah)',t:'pw',h:1},{k:'aktif',l:'Aktif',t:'chk',show:r=>r.aktif?'Ya':'Tidak'}],
+ async save(o,row){await D.rpc('simpan_pengguna',{p_id:row.id||null,p_nama:o.nama,p_username:o.username,p_password:o.password||'',p_aktif:o.aktif})}};
+
+// ---------- HALAMAN STAF ----------
+async function staffData(){const[sl,pk,ss,sx,tk,kl]=await Promise.all(['bank_soal','paket_ujian','siswa','sesi_ujian','token_siswa','kelas'].map(t=>D.list(t)));const mine=U.role==='admin'?pk:pk.filter(p=>p.pembuat_id===U.id),ids=new Set(mine.map(p=>p.id));return{sl:sl.filter(own),pk:mine,ss,sx:sx.filter(x=>ids.has(x.paket_id)),tk:tk.filter(t=>ids.has(t.paket_id)),kl}}
+async function staffDash(){const d=await staffData(),dn=d.sx.filter(x=>x.status==='Selesai');
+ return`<div class=g4>${[['📚','Bank soal',d.sl.length],['🧾','Paket ujian',d.pk.length],['🎓','Siswa',d.ss.length],['⏳','Sesi berjalan',d.sx.filter(x=>x.status==='Berjalan').length]].map(([i,l,v])=>`<div class=st><i>${i}</i><div><b>${v}</b><span class=mut>${l}</span></div></div>`).join('')}</div>
+ <div class=g2><div class=card><h3 class=hd>Rata-rata nilai per paket</h3>${bars(d.pk.map(p=>({l:p.nama,v:avg(dn.filter(x=>x.paket_id===p.id).map(x=>+x.skor||0))})).filter(x=>x.v||dn.length))}</div><div class=card><h3 class=hd>Lulus / tidak lulus</h3>${donut(dn.length?[{l:'Lulus',v:dn.filter(x=>x.skor>=+K.kkm).length},{l:'Belum lulus',v:dn.filter(x=>x.skor<+K.kkm).length}]:[])}</div></div>`}
+P.soal=async()=>(U.role==='admin'?'<div class=mut style="margin-bottom:8px">Admin: hanya lihat.</div>':'')+(await crud('bank_soal','Bank Soal',{ro:U.role==='admin'}));
+P.paket=async()=>crud('paket_ujian','Paket Ujian',{ro:U.role==='admin'});
+P.siswa=async()=>await crud('kelas','Kelas')+await crud('siswa','Data Siswa');
+P.user=()=>crud('pengguna','Akun Guru');
+P.conf=async()=>`<form id=cf class="card fi" style="margin-bottom:14px"><h3>Konfigurasi Sistem</h3>${[['kkm','KKM (nilai minimal lulus)'],['nama_lembaga','Nama lembaga'],['kontak','Kontak'],['alamat','Alamat']].map(([k,l])=>`<label class=mut>${l}</label><input name=${k} value="${esc(K[k])}">`).join('')}<label class=mut>Tampilkan nilai ke siswa</label><select name=tampil_nilai><option value=true ${K.tampil_nilai!=='false'?'selected':''}>Ya</option><option value=false ${K.tampil_nilai==='false'?'selected':''}>Tidak</option></select><button class=btn>Simpan konfigurasi</button></form>`+await crud('pengumuman','Pengumuman');
+document.addEventListener('submit',async e=>{if(e.target.id!=='cf')return;e.preventDefault();try{for(const[k,v]of new FormData(e.target)){await D.setK(k,v);K[k]=v}toast('Konfigurasi tersimpan');DB('Ubah konfigurasi')}catch(err){toast(err.message)}});
+P.log=async()=>{const l=(await D.list('log_aktivitas')).sort((a,b)=>new Date(b.waktu)-new Date(a.waktu)).slice(0,200);return`<div class=card><h3 class=hd>Log Aktivitas</h3>${tbl(['Waktu','Pengguna','Aksi'],l.map(r=>[fmt(r.waktu),esc(r.pengguna),esc(r.aksi)]))}</div>`};
+
+const PIN=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
+P.token=async()=>{const d=await staffData(),S=Object.fromEntries(d.ss.map(s=>[s.id,s])),Pk=Object.fromEntries(d.pk.map(p=>[p.id,p])),KL=Object.fromEntries(d.kl.map(k=>[k.id,k.nama]));
+ return`<form id=tf class="card fi noprint" style="margin-bottom:14px"><h3>Buat Token Massal per Kelas</h3><select name=p required><option value="">Pilih paket ujian</option>${d.pk.map(p=>`<option value=${p.id}>${esc(p.nama)}</option>`).join('')}</select><select name=k required><option value="">Pilih kelas</option>${d.kl.map(k=>`<option value=${k.id}>${esc(k.nama)}</option>`).join('')}</select><label class=mut>Berlaku sampai</label><input type=datetime-local name=b><button class=btn>Buat token</button></form>
+ <div class=card><div class=hd><h3>Daftar Token</h3><button class="btn wh noprint" onclick="print()">🖨 Cetak / PDF</button></div>${tbl(['Siswa','Kelas','Paket','PIN','Berlaku','Status','<span class=noprint>Aksi</span>'],d.tk.map(t=>[esc(S[t.siswa_id]?.nama),esc(KL[S[t.siswa_id]?.kelas_id]||'-'),esc(Pk[t.paket_id]?.nama),`<b style="letter-spacing:2px">${esc(t.pin)}</b>`,fmt(t.berlaku_sampai),t.status,`<span class=noprint><button data-a=tgl data-p=${t.id}|${t.status}>${t.status==='Aktif'?'⛔':'✅'}</button><button data-a=rm data-p="token_siswa|${t.id}">🗑</button></span>`]))}</div>`};
+document.addEventListener('submit',async e=>{if(e.target.id!=='tf')return;e.preventDefault();const f=new FormData(e.target);try{const sw=(await D.list('siswa')).filter(s=>s.kelas_id===f.get('k')&&s.aktif);if(!sw.length)return toast('Tidak ada siswa aktif di kelas ini.');await D.ins('token_siswa',sw.map(s=>({siswa_id:s.id,paket_id:f.get('p'),pin:PIN(),berlaku_sampai:f.get('b')?new Date(f.get('b')).toISOString():null,status:'Aktif'})));toast(sw.length+' token dibuat');DB('Buat token massal');go('token')}catch(err){toast(err.message)}});
+A.tgl=async(id,st)=>{try{await D.upd('token_siswa',id,{status:st==='Aktif'?'Nonaktif':'Aktif'});go('token')}catch(e){toast(e.message)}};
+
+P.mon=async()=>{MT=setInterval(()=>{if(cur==='mon')go('mon')},10000);const d=await staffData(),S=Object.fromEntries(d.ss.map(s=>[s.id,s])),Pk=Object.fromEntries(d.pk.map(p=>[p.id,p]));
+ const rows=d.tk.map(t=>{const s=d.sx.filter(x=>x.token_id===t.id).sort((a,b)=>new Date(b.waktu_mulai)-new Date(a.waktu_mulai))[0];return[esc(S[t.siswa_id]?.nama),esc(Pk[t.paket_id]?.nama),s?fmt(s.waktu_mulai):'-',s?`<span class="pill ${s.status==='Berjalan'?'lv':''}">${s.status}</span>`:'<span class=pill>Belum mulai</span>',s?Object.keys(s.jawaban||{}).filter(k=>k!=='_r').length+'/'+(s.urutan_soal||[]).length:'-',s?.status==='Berjalan'?`<button data-a=stop data-p=${s.id}>⏹</button>`:'']});
+ return`<div class=card><div class=hd><h3>Monitoring Ujian</h3><span class=mut>Diperbarui otomatis tiap 10 detik</span></div>${tbl(['Siswa','Paket','Mulai','Status','Terjawab','Aksi'],rows)}</div>`};
+A.stop=async id=>{if(!confirm('Hentikan sesi siswa ini?'))return;try{await D.rpc('hentikan_sesi',{p_sesi:id,p_user:U.user||'',p_pass:U.pass||''});DB('Hentikan sesi');go('mon')}catch(e){toast(e.message)}};
+
+async function rdata(){const d=await staffData(),S=Object.fromEntries(d.ss.map(s=>[s.id,s])),Pk=Object.fromEntries(d.pk.map(p=>[p.id,p])),KL=Object.fromEntries(d.kl.map(k=>[k.id,k.nama]));
+ return{d,rows:d.sx.filter(x=>x.status!=='Berjalan').map(x=>({id:x.id,siswa:S[x.siswa_id]?.nama||'-',kelas:KL[S[x.siswa_id]?.kelas_id]||'-',paket:Pk[x.paket_id]?.nama||'-',pid:x.paket_id,skor:+x.skor||0,ok:x.skor>=+K.kkm,st:x.status,tgl:x.waktu_selesai}))}}
+const rfilter=r=>r.filter(x=>(!RF.p||x.pid===RF.p)&&(!RF.k||x.kelas===RF.k)&&(!RF.l||String(x.ok)===RF.l)&&(!RF.q||(x.siswa+x.paket).toLowerCase().includes(RF.q.toLowerCase()))&&(RF.min==null||RF.min===''||x.skor>=+RF.min)&&(RF.max==null||RF.max===''||x.skor<=+RF.max));
+P.rekap=async()=>{const{d,rows}=await rdata(),f=rfilter(rows),bins=[[0,59],[60,69],[70,79],[80,89],[90,100]],sel=(k,l,o)=>`<select data-f=${k}><option value="">${l}</option>${o.map(([a,b])=>`<option value="${esc(a)}" ${RF[k]===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
+ return`<div class="card noprint" style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap">${sel('p','Semua paket',d.pk.map(p=>[p.id,p.nama]))}${sel('k','Semua kelas',d.kl.map(k=>[k.nama,k.nama]))}${sel('l','Semua status',[['true','Lulus'],['false','Belum lulus']])}<input data-f=min type=number placeholder="Nilai min" value="${RF.min??''}" style="width:100px"><input data-f=max type=number placeholder="Nilai maks" value="${RF.max??''}" style="width:100px"><input data-f=q placeholder="Cari nama…" value="${esc(RF.q||'')}"><button class=btn data-a=xls>⬇ Excel</button><button class="btn wh" onclick="print()">🖨 PDF</button></div>
+ <div class=g2><div class=card><h3 class=hd>Sebaran nilai</h3>${bars(bins.map(([a,b])=>({l:`${a}–${b}`,v:f.filter(x=>x.skor>=a&&x.skor<=b).length})))}</div><div class=card><h3 class=hd>Lulus / tidak lulus</h3>${donut(f.length?[{l:'Lulus',v:f.filter(x=>x.ok).length},{l:'Belum lulus',v:f.filter(x=>!x.ok).length}]:[])}</div></div>
+ <div class=card><h3 class=hd>Rata-rata per paket</h3>${bars(d.pk.map(p=>({l:p.nama,v:avg(f.filter(x=>x.pid===p.id).map(x=>x.skor))})))}</div><br><div class=card id=rt><h3 class=hd>Rekap Nilai (${f.length})</h3>${tbl(['Siswa','Kelas','Paket','Selesai','Nilai','Hasil','Status'],f.map(x=>[esc(x.siswa),esc(x.kelas),esc(x.paket),fmt(x.tgl),x.skor,x.ok?'<span class="pill lv">Lulus</span>':'<span class="pill rd">Belum lulus</span>',x.st]))}</div>`};
+document.addEventListener('change',e=>{const k=e.target.dataset?.f;if(k){RF[k]=e.target.value;go('rekap')}});
+A.xls=()=>{const t=$('#rt table');if(!t)return toast('Tidak ada data.');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<table border=1>'+t.innerHTML+'</table>'],{type:'application/vnd.ms-excel'}));a.download='rekap-nilai.xls';a.click()};
+
+// ---------- IMPOR CSV (bank soal) ----------
+const csv=t=>{const r=[];let c='',row=[],q=0;const d=t.includes(';')&&!t.split('\n')[0].includes(',')?';':',';for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=0;else c+=ch}else if(ch=='"')q=1;else if(ch==d){row.push(c);c=''}else if(ch=='\n'){row.push(c);r.push(row);row=[];c=''}else if(ch!='\r')c+=ch}if(c||row.length){row.push(c);r.push(row)}return r.filter(x=>x.length>1)};
+A.imp=()=>{const i=document.createElement('input');i.type='file';i.accept='.csv,text/csv';i.onchange=async()=>{try{const r=csv(await i.files[0].text()).slice(1);if(!r.length)return toast('File kosong.');const ins=await D.ins('bank_soal',r.map(c=>({mapel:c[0],pertanyaan:c[1],gambar_url:c[2]||null,opsi_a:c[3],opsi_b:c[4],opsi_c:c[5],opsi_d:c[6],opsi_e:c[7]||null,bobot:+c[9]||1,pembuat_id:U.id})));for(let j=0;j<ins.length;j++)if(r[j][8])await D.rpc('simpan_kunci',{p_soal:ins[j].id,p_kunci:r[j][8].trim(),p_user:U.user||'',p_pass:U.pass||''});toast(ins.length+' soal diimpor');go(cur)}catch(e){toast(e.message)}};i.click()};
+// Format CSV: mapel,pertanyaan,gambar_url,A,B,C,D,E,kunci,bobot (baris pertama = header)
+
+// ---------- EVENT & INIT ----------
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!A[b.dataset.a])return;if(b.tagName==='A')e.preventDefault();Promise.resolve().then(()=>A[b.dataset.a](...(b.dataset.p||'').split('|'))).catch(err=>toast('Error: '+(err?.message||err)))});
+addEventListener('unhandledrejection',e=>toast('Error: '+(e.reason?.message||e.reason)));
+(async()=>{await loadK();if(!IS_PREVIEW){try{const{data}=await sb.auth.getSession();if(data.session){U={role:'admin',nama:data.session.user.email,id:null};return start()}}catch(e){}}loginView()})();
+</script>
