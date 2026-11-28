@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e4fd8">
-<title>UjianKu Pro — Versi Pengembangan</title>
+<title>UjianKu Pro — Portal Ujian Online</title>
 <link rel="manifest" href='data:application/manifest+json,{"name":"UjianKu Pro","short_name":"UjianKu","start_url":".","display":"standalone","background_color":"#ffffff","theme_color":"#1E4FD8"}'>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #dbe3f0;bord
 label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
 .btn{border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:600}.btn.light{background:#eef2ff;color:var(--blue)}.btn.green{background:#059669}.btn.red{background:#dc2626}.btn:disabled{opacity:.5;cursor:not-allowed}
 .login form{display:grid;gap:10px;margin-top:20px}.tabs{display:flex;gap:6px;margin-top:18px}.tabs button{flex:1;border:1px solid var(--line);background:white;padding:9px;border-radius:9px}.tabs .active{background:var(--blue);color:white}
-.layout{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.sidebar{background:white;padding:18px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px}.sidebar .brand{padding:5px 8px 18px}.nav{padding:10px 12px;border-radius:10px;cursor:pointer}.nav:hover,.nav.active{background:#eaf0ff;color:var(--blue)}.main{padding:20px;min-width:0}.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.top h1{font-size:22px;margin:0;color:var(--navy)}.push{flex:1}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel h2,.panel h3{margin:0 0 12px}.stat{font-size:27px;font-weight:700;color:var(--blue)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:10px;border-bottom:1px solid #edf0f6;white-space:nowrap;font-size:12px}th{color:var(--muted);font-weight:600}.actions{display:flex;gap:6px}.actions button{border:0;background:#eef2ff;color:var(--blue);padding:6px 8px;border-radius:7px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.sidebar{background:white;padding:18px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px;min-width:0;overflow:hidden}.sidebar .brand{padding:5px 8px 18px;min-width:0;max-width:100%;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.sidebar .brand>div{min-width:0;flex:1;overflow-wrap:anywhere}.sidebar .brand img{flex:0 0 42px;width:42px;height:42px}.nav{padding:10px 12px;border-radius:10px;cursor:pointer}.nav:hover,.nav.active{background:#eaf0ff;color:var(--blue)}.main{padding:20px;min-width:0;overflow-x:hidden}.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.top h1{font-size:22px;margin:0;color:var(--navy);overflow-wrap:anywhere;line-height:1.3}.push{flex:1}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.panel h2,.panel h3{margin:0 0 12px}.stat{font-size:27px;font-weight:700;color:var(--blue)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.tablewrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:10px;border-bottom:1px solid #edf0f6;white-space:nowrap;font-size:12px}th{color:var(--muted);font-weight:600}.actions{display:flex;gap:6px}.actions button{border:0;background:#eef2ff;color:var(--blue);padding:6px 8px;border-radius:7px}
 .modalback{position:fixed;inset:0;background:#0f172a88;display:grid;place-items:center;padding:15px;z-index:10}.modal{width:min(650px,100%);max-height:92vh;overflow:auto;background:white;border-radius:16px;padding:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}.hint{background:#eff6ff;color:#1e40af;padding:10px;border-radius:9px;font-size:12px;margin:10px 0}.previewlogo{max-width:140px;max-height:80px;object-fit:contain;display:block;margin-top:8px}.question{padding:15px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:white}.choice{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;margin:6px 0}.choice input{width:auto}.hidden{display:none!important}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:3;flex-direction:row;overflow:auto;padding:8px}.sidebar .brand{display:none}.nav{white-space:nowrap;font-size:12px}.main{padding:13px}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.grid,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.top h1{font-size:18px}}
@@ -65,9 +65,14 @@ function login(){
 function shell(){
  const nav=menus[user.role]||menus.siswa;
  $("#app").innerHTML=`<div class="layout"><aside class="sidebar">${brand()}${nav.map(([id,label])=>`<div class="nav ${page===id?"active":""}" data-page="${id}">${label}</div>`).join("")}<div class="nav" id="logout">Keluar</div></aside><main class="main"><div class="top"><div><h1>Portal Ujian Online</h1><span class="muted">${esc(user.nama||user.email||"Pengguna")}</span></div><span class="push"></span><span class="muted">${user.role.toUpperCase()}</span></div><div id="content"></div></main></div>`;
- $$("[data-page]").forEach(n=>n.onclick=()=>{page=n.dataset.page;render()});$("#logout").onclick=async()=>{if(user.role==="admin")await db.auth.signOut();user=null;login()};render();
+ $$("[data-page]").forEach(n=>n.onclick=()=>{page=n.dataset.page;$$("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===page));render()});$("#logout").onclick=async()=>{if(user.role==="admin")await db.auth.signOut();user=null;login()};render();
 }
-async function rows(table){let {data,error}=await db.from(table).select("*").order("created_at",{ascending:false}).limit(500);if(error)throw error;return data||[]}
+async function rows(table){
+ let result=await db.from(table).select("*").order("created_at",{ascending:false}).limit(500);
+ // Sebagian instalasi belum memiliki kolom created_at; tetap tampilkan data tanpa pengurutan.
+ if(result.error && /created_at|column/i.test(result.error.message||"")) result=await db.from(table).select("*").limit(500);
+ if(result.error)throw result.error;return result.data||[]
+}
 function tableHTML(items,cols,actions=true){return `<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}${actions?"<th>Aksi</th>":""}</tr></thead><tbody>${items.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c[0]]??"-")}</td>`).join("")}${actions?`<td class="actions"><button data-edit="${r.id}">Edit</button><button data-del="${r.id}">Hapus</button></td>`:""}</tr>`).join("")||`<tr><td colspan="${cols.length+1}">Belum ada data.</td></tr>`}</tbody></table></div>`}
 async function render(){
  let c=$("#content");c.innerHTML='<div class="panel">Memuat data…</div>';
@@ -100,20 +105,23 @@ async function dataPage(c,table,title,fields,kind){
  $$("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("Hapus data ini?"))return;let {error}=await db.from(table).delete().eq("id",b.dataset.del);if(error)toast(error.message);else{toast("Data dihapus");render()}});
 }
 async function importExcel(kind,table){
+ if(!window.XLSX){toast("Komponen Excel belum termuat. Periksa koneksi internet lalu muat ulang aplikasi.");return}
  let input=document.createElement("input");input.type="file";input.accept=".xlsx,.xls";input.onchange=async()=>{
- try{let wb=XLSX.read(await input.files[0].arrayBuffer(),{type:"array"}),data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});if(!data.length)throw Error("File Excel kosong.");
+ try{if(!input.files[0])return;let wb=XLSX.read(await input.files[0].arrayBuffer(),{type:"array"}),data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});if(!data.length)throw Error("File Excel kosong atau baris judul kolom tidak ditemukan.");
+ data=data.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[String(k).trim().toLowerCase(),v])));
  let payload=data.map(r=>{
   if(kind==="soal")return {mapel:r.mapel,tipe_soal:String(r.tipe_soal||"PG").toUpperCase(),pertanyaan:r.pertanyaan,opsi_a:r.opsi_a||null,opsi_b:r.opsi_b||null,opsi_c:r.opsi_c||null,opsi_d:r.opsi_d||null,opsi_e:r.opsi_e||null,jawaban_benar:r.jawaban_benar||null,bobot:Number(r.bobot)||1,pasangan_kiri:r.pasangan_kiri||null,pasangan_kanan:r.pasangan_kanan||null,pembuat_id:user.id||null};
   if(kind==="siswa")return {nama:r.nama,nis:String(r.nis||""),kelas:r.kelas||null,aktif:!["TIDAK","FALSE","0"].includes(String(r.aktif).toUpperCase())};
   return {nama:r.nama,username:r.username,password:r.password,aktif:!["TIDAK","FALSE","0"].includes(String(r.aktif).toUpperCase())};
- }).filter(x=>x.nama||x.pertanyaan);
+ }).filter(x=>kind==="soal"?String(x.pertanyaan||"").trim()!=="":String(x.nama||"").trim()!=="");
+ if(!payload.length)throw Error("Tidak ada baris data valid untuk diimpor.");
  if(kind==="soal"&&payload.some(x=>!types.some(t=>t[0]===x.tipe_soal)))throw Error("Tipe soal tidak valid. Gunakan PG, PG_CAMPURAN, MENJODOHKAN, ESSAY, atau ISIAN.");
  let {error}=await db.from(table).insert(payload);if(error)throw error;toast(`${payload.length} data berhasil diimpor`);render();
  }catch(e){toast("Impor gagal: "+e.message)} };input.click();
 }
 async function editRecord(table,kind,row){
  let fields=kind==="soal"?[["mapel","Mata Pelajaran"],["tipe_soal","Jenis Soal"],["pertanyaan","Pertanyaan"],["opsi_a","Pilihan A"],["opsi_b","Pilihan B"],["opsi_c","Pilihan C"],["opsi_d","Pilihan D"],["opsi_e","Pilihan E"],["jawaban_benar","Kunci Jawaban"],["bobot","Bobot"],["pasangan_kiri","Pasangan kiri (pisahkan dengan |)"],["pasangan_kanan","Pasangan kanan (pisahkan dengan |)"]]:kind==="siswa"?[["nama","Nama"],["nis","NIS"],["kelas","Kelas"],["aktif","Aktif (YA/TIDAK)"]]:[["nama","Nama Guru"],["username","Username"],["password","Password"],["aktif","Aktif (YA/TIDAK)"]];
- let back=document.createElement("div");back.className="modalback";back.innerHTML=`<form class="modal" id="recordform"><h3>${row?"Ubah":"Tambah"} ${kind}</h3><div class="formgrid">${fields.map(([k,l])=>`<div class="${k==="pertanyaan"?"full":""}"><label>${l}</label>${k==="tipe_soal"?`<select name="${k}">${types.map(t=>`<option value="${t[0]}" ${row?.[k]===t[0]?"selected":""}>${t[1]}</option>`).join("")}</select>`:`<input name="${k}" value="${esc(row?.[k]??(k==="bobot"?1:k==="tipe_soal"?"PG":""))}" ${["nama","pertanyaan","mapel"].includes(k)?"required":""}>`}</div>`).join("")}</div><div class="toolbar" style="justify-content:flex-end;margin-top:15px"><button type="button" class="btn light" id="cancel">Batal</button><button class="btn">Simpan</button></div></form>`;
+ let back=document.createElement("div");back.className="modalback";back.innerHTML=`<form class="modal" id="recordform"><h3>${row?"Ubah":"Tambah"} ${kind}</h3><div class="formgrid">${fields.map(([k,l])=>`<div class="${k==="pertanyaan"?"full":""}"><label>${l}</label>${k==="tipe_soal"?`<select name="${k}">${types.map(t=>`<option value="${t[0]}" ${row?.[k]===t[0]?"selected":""}>${t[1]}</option>`).join("")}</select>`:`<input name="${k}" ${k==="bobot"?"type=\"number\" min=\"1\" step=\"0.5\"":""} value="${esc(row?.[k]??(k==="bobot"?1:""))}" ${["nama","pertanyaan","mapel"].includes(k)?"required":""}>`}</div>`).join("")}</div><div class="toolbar" style="justify-content:flex-end;margin-top:15px"><button type="button" class="btn light" id="cancel">Batal</button><button class="btn">Simpan</button></div></form>`;
  document.body.append(back);$("#cancel",back).onclick=()=>back.remove();
  $("#recordform",back).onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),o={};fields.forEach(([k])=>o[k]=f.get(k)||null);
  if(kind==="soal"){o.bobot=Number(o.bobot)||1;o.tipe_soal=o.tipe_soal||"PG";o.pembuat_id=row?.pembuat_id||user.id||null}
